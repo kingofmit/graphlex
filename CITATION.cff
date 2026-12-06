@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "GraphLex: Legal Knowledge Graph Engine for Connected Law"
+type: software
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+doi: 10.5281/zenodo.24886535
+url: https://github.com/kingofmit/graphlex
+repository-code: https://github.com/kingofmit/graphlex
+authors:
+  - family-names: Allem
+    given-names: Ahmed
+    orcid: https://orcid.org/0009-0003-4937-5858
+    affiliation: Stanford University
+  - family-names: Cheteni
+    given-names: Freedom
+    orcid: https://orcid.org/0009-0006-3507-0094
+    affiliation: Stanford University
+keywords:
+  - legal knowledge graph
+  - citation network
+  - graph traversal
+  - legal technology
+  - computational law
+  - TypeScript
