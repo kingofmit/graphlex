@@ -40,7 +40,7 @@ This paper describes the architecture and implementation of GraphLex, demonstrat
 
 # 2. Background and Related Work
 
-Knowledge graphs have been applied to legal domains in several prior efforts. LegalLink [@allen2017legal] demonstrated the value of modelling inter-document relationships for legislative analysis. The Legislation.gov.uk API provides structured access to UK statutory relationships. In the United States, CourtListener maintains a large database of judicial opinions with citation metadata.
+Knowledge graphs have been applied to legal domains in several prior efforts. Allen and Engholm [@allen1978normalized] pioneered the use of formal graph structures for normalising legal drafting, demonstrating the value of modelling inter-document relationships for legislative analysis. The Legislation.gov.uk API provides structured access to UK statutory relationships. In the United States, CourtListener maintains a large database of judicial opinions with citation metadata.
 
 The Naturalistic Jurisprudence project [@allem2026norms] argues that legal reasoning requires both encoded rules and the relational context in which those rules operate. OpenLex [@allem2026openlex] demonstrated computational jurisdiction mapping across U.S. legal systems. GraphLex extends this line of work by providing the graph infrastructure needed to reason about how legal authorities connect.
 
@@ -72,7 +72,7 @@ The query package's traversal function returns `TraversalResult` objects that in
 
 We validated GraphLex against three criteria:
 
-1. **Correctness**: The test suite (74+ assertions across four packages) verifies graph operations, import pipelines, traversal algorithms, path finding, query filtering, and all export formats. All tests pass under Vitest.
+1. **Correctness**: The test suite (155 tests across four packages) verifies graph operations, import pipelines, traversal algorithms, path finding, query filtering, and all export formats. All tests pass under Vitest.
 
 2. **Completeness**: The type system covers the core legal relationship types identified in the literature. The import formats cover the major U.S. legal data sources (USLM for statutes, CourtListener for case law, Corpus Legis for computable rules).
 
