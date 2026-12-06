@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "GraphLex: Legal Knowledge Graph Engine for Connected Law"
+title: "GraphLex: An Open-Source Legal Knowledge Graph Engine for Cross-Jurisdictional Statute and Case Law Relationships"
 type: software
 version: 0.1.0
 date-released: 2026-12-06

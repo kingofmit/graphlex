@@ -1,5 +1,5 @@
 ---
-title: 'GraphLex: Legal knowledge graph engine for connected law'
+title: 'GraphLex: An Open-Source Legal Knowledge Graph Engine for Cross-Jurisdictional Statute and Case Law Relationships'
 authors:
   - name: Ahmed Allem
     orcid: 0009-0003-4937-5858
