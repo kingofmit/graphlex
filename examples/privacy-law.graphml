@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/graphml">
+  <key id="nodeType" for="node" attr.name="type" attr.type="string"/>
+  <key id="nodeTitle" for="node" attr.name="title" attr.type="string"/>
+  <key id="nodeJurisdiction" for="node" attr.name="jurisdiction" attr.type="string"/>
+  <key id="nodeDate" for="node" attr.name="date" attr.type="string"/>
+  <key id="nodeCitation" for="node" attr.name="citation" attr.type="string"/>
+  <key id="edgeType" for="edge" attr.name="type" attr.type="string"/>
+  <key id="edgeWeight" for="edge" attr.name="weight" attr.type="double"/>
+  <graph id="G" edgedefault="directed">
+    <node id="olmstead">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Olmstead v. United States</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">1928-06-04</data>
+      <data key="nodeCitation">277 U.S. 438</data>
+    </node>
+    <node id="mapp">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Mapp v. Ohio</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">1961-06-19</data>
+      <data key="nodeCitation">367 U.S. 643</data>
+    </node>
+    <node id="katz">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Katz v. United States</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">1967-12-18</data>
+      <data key="nodeCitation">389 U.S. 347</data>
+    </node>
+    <node id="terry">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Terry v. Ohio</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">1968-06-10</data>
+      <data key="nodeCitation">392 U.S. 1</data>
+    </node>
+    <node id="smith">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Smith v. Maryland</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">1979-06-20</data>
+      <data key="nodeCitation">442 U.S. 735</data>
+    </node>
+    <node id="kyllo">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Kyllo v. United States</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">2001-06-11</data>
+      <data key="nodeCitation">533 U.S. 27</data>
+    </node>
+    <node id="jones">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">United States v. Jones</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">2012-01-23</data>
+      <data key="nodeCitation">565 U.S. 400</data>
+    </node>
+    <node id="riley">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Riley v. California</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">2014-06-25</data>
+      <data key="nodeCitation">573 U.S. 373</data>
+    </node>
+    <node id="carpenter">
+      <data key="nodeType">case</data>
+      <data key="nodeTitle">Carpenter v. United States</data>
+      <data key="nodeJurisdiction">SCOTUS</data>
+      <data key="nodeDate">2018-06-22</data>
+      <data key="nodeCitation">585 U.S. 296</data>
+    </node>
+    <node id="4th-amendment">
+      <data key="nodeType">statute</data>
+      <data key="nodeTitle">U.S. Constitution, Amendment IV</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1791-12-15</data>
+    </node>
+    <node id="18usc2511">
+      <data key="nodeType">statute</data>
+      <data key="nodeTitle">18 U.S.C. § 2511 — Wiretap Act</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1968-06-19</data>
+    </node>
+    <node id="50usc1801">
+      <data key="nodeType">statute</data>
+      <data key="nodeTitle">50 U.S.C. § 1801 — FISA</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1978-10-25</data>
+    </node>
+    <node id="18usc2702">
+      <data key="nodeType">statute</data>
+      <data key="nodeTitle">18 U.S.C. § 2702 — Stored Communications Act</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1986-10-21</data>
+    </node>
+    <node id="18usc3121">
+      <data key="nodeType">statute</data>
+      <data key="nodeTitle">18 U.S.C. § 3121 — Pen Register Act</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1986-10-21</data>
+    </node>
+    <node id="28cfr23">
+      <data key="nodeType">regulation</data>
+      <data key="nodeTitle">28 CFR Part 23 — Criminal Intelligence Systems</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1993-01-01</data>
+    </node>
+    <node id="47cfr1">
+      <data key="nodeType">regulation</data>
+      <data key="nodeTitle">47 CFR § 1.4000 — Telecommunications Privacy</data>
+      <data key="nodeJurisdiction">US</data>
+      <data key="nodeDate">1996-02-08</data>
+    </node>
+    <node id="rep">
+      <data key="nodeType">concept</data>
+      <data key="nodeTitle">Reasonable Expectation of Privacy</data>
+    </node>
+    <node id="tpd">
+      <data key="nodeType">concept</data>
+      <data key="nodeTitle">Third-Party Doctrine</data>
+    </node>
+    <node id="excl">
+      <data key="nodeType">concept</data>
+      <data key="nodeTitle">Exclusionary Rule</data>
+    </node>
+    <edge id="e1" source="mapp" target="olmstead">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e2" source="katz" target="olmstead">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e3" source="terry" target="katz">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e4" source="terry" target="mapp">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e5" source="smith" target="katz">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e6" source="kyllo" target="katz">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e7" source="kyllo" target="olmstead">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e8" source="kyllo" target="mapp">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e9" source="jones" target="katz">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e10" source="jones" target="olmstead">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e11" source="jones" target="kyllo">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e12" source="jones" target="smith">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e13" source="riley" target="katz">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e14" source="riley" target="kyllo">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e15" source="riley" target="terry">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e16" source="riley" target="mapp">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e17" source="riley" target="jones">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e18" source="carpenter" target="jones">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e19" source="carpenter" target="katz">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e20" source="carpenter" target="riley">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e21" source="carpenter" target="kyllo">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e22" source="carpenter" target="smith">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e23" source="carpenter" target="terry">
+      <data key="edgeType">cites</data>
+    </edge>
+    <edge id="e24" source="18usc2511" target="4th-amendment">
+      <data key="edgeType">relatedTo</data>
+    </edge>
+    <edge id="e25" source="50usc1801" target="4th-amendment">
+      <data key="edgeType">relatedTo</data>
+    </edge>
+    <edge id="e26" source="18usc2702" target="4th-amendment">
+      <data key="edgeType">relatedTo</data>
+    </edge>
+    <edge id="e27" source="18usc3121" target="4th-amendment">
+      <data key="edgeType">relatedTo</data>
+    </edge>
+    <edge id="e28" source="katz" target="4th-amendment">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e29" source="mapp" target="4th-amendment">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e30" source="terry" target="4th-amendment">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e31" source="carpenter" target="18usc3121">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e32" source="carpenter" target="50usc1801">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e33" source="riley" target="18usc2702">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e34" source="jones" target="50usc1801">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e35" source="katz" target="olmstead">
+      <data key="edgeType">overrules</data>
+    </edge>
+    <edge id="e36" source="carpenter" target="smith">
+      <data key="edgeType">overrules</data>
+    </edge>
+    <edge id="e37" source="katz" target="rep">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e38" source="smith" target="tpd">
+      <data key="edgeType">interprets</data>
+    </edge>
+    <edge id="e39" source="mapp" target="excl">
+      <data key="edgeType">interprets</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,497 @@
+{
+  "format": "graphlex-json",
+  "version": "0.1.0",
+  "generated": "2026-12-06T18:04:49.113Z",
+  "graph": {
+    "nodes": [
+      {
+        "id": "olmstead",
+        "type": "case",
+        "metadata": {
+          "title": "Olmstead v. United States",
+          "jurisdiction": "SCOTUS",
+          "date": "1928-06-04",
+          "citation": "277 U.S. 438"
+        }
+      },
+      {
+        "id": "mapp",
+        "type": "case",
+        "metadata": {
+          "title": "Mapp v. Ohio",
+          "jurisdiction": "SCOTUS",
+          "date": "1961-06-19",
+          "citation": "367 U.S. 643"
+        }
+      },
+      {
+        "id": "katz",
+        "type": "case",
+        "metadata": {
+          "title": "Katz v. United States",
+          "jurisdiction": "SCOTUS",
+          "date": "1967-12-18",
+          "citation": "389 U.S. 347"
+        }
+      },
+      {
+        "id": "terry",
+        "type": "case",
+        "metadata": {
+          "title": "Terry v. Ohio",
+          "jurisdiction": "SCOTUS",
+          "date": "1968-06-10",
+          "citation": "392 U.S. 1"
+        }
+      },
+      {
+        "id": "smith",
+        "type": "case",
+        "metadata": {
+          "title": "Smith v. Maryland",
+          "jurisdiction": "SCOTUS",
+          "date": "1979-06-20",
+          "citation": "442 U.S. 735"
+        }
+      },
+      {
+        "id": "kyllo",
+        "type": "case",
+        "metadata": {
+          "title": "Kyllo v. United States",
+          "jurisdiction": "SCOTUS",
+          "date": "2001-06-11",
+          "citation": "533 U.S. 27"
+        }
+      },
+      {
+        "id": "jones",
+        "type": "case",
+        "metadata": {
+          "title": "United States v. Jones",
+          "jurisdiction": "SCOTUS",
+          "date": "2012-01-23",
+          "citation": "565 U.S. 400"
+        }
+      },
+      {
+        "id": "riley",
+        "type": "case",
+        "metadata": {
+          "title": "Riley v. California",
+          "jurisdiction": "SCOTUS",
+          "date": "2014-06-25",
+          "citation": "573 U.S. 373"
+        }
+      },
+      {
+        "id": "carpenter",
+        "type": "case",
+        "metadata": {
+          "title": "Carpenter v. United States",
+          "jurisdiction": "SCOTUS",
+          "date": "2018-06-22",
+          "citation": "585 U.S. 296"
+        }
+      },
+      {
+        "id": "4th-amendment",
+        "type": "statute",
+        "metadata": {
+          "title": "U.S. Constitution, Amendment IV",
+          "jurisdiction": "US",
+          "date": "1791-12-15"
+        }
+      },
+      {
+        "id": "18usc2511",
+        "type": "statute",
+        "metadata": {
+          "title": "18 U.S.C. § 2511 — Wiretap Act",
+          "jurisdiction": "US",
+          "date": "1968-06-19"
+        }
+      },
+      {
+        "id": "50usc1801",
+        "type": "statute",
+        "metadata": {
+          "title": "50 U.S.C. § 1801 — FISA",
+          "jurisdiction": "US",
+          "date": "1978-10-25"
+        }
+      },
+      {
+        "id": "18usc2702",
+        "type": "statute",
+        "metadata": {
+          "title": "18 U.S.C. § 2702 — Stored Communications Act",
+          "jurisdiction": "US",
+          "date": "1986-10-21"
+        }
+      },
+      {
+        "id": "18usc3121",
+        "type": "statute",
+        "metadata": {
+          "title": "18 U.S.C. § 3121 — Pen Register Act",
+          "jurisdiction": "US",
+          "date": "1986-10-21"
+        }
+      },
+      {
+        "id": "28cfr23",
+        "type": "regulation",
+        "metadata": {
+          "title": "28 CFR Part 23 — Criminal Intelligence Systems",
+          "jurisdiction": "US",
+          "date": "1993-01-01"
+        }
+      },
+      {
+        "id": "47cfr1",
+        "type": "regulation",
+        "metadata": {
+          "title": "47 CFR § 1.4000 — Telecommunications Privacy",
+          "jurisdiction": "US",
+          "date": "1996-02-08"
+        }
+      },
+      {
+        "id": "rep",
+        "type": "concept",
+        "metadata": {
+          "title": "Reasonable Expectation of Privacy",
+          "established": "Katz v. United States, 1967"
+        }
+      },
+      {
+        "id": "tpd",
+        "type": "concept",
+        "metadata": {
+          "title": "Third-Party Doctrine",
+          "established": "Smith v. Maryland, 1979"
+        }
+      },
+      {
+        "id": "excl",
+        "type": "concept",
+        "metadata": {
+          "title": "Exclusionary Rule",
+          "established": "Mapp v. Ohio, 1961"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "mapp",
+        "target": "olmstead",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e2",
+        "source": "katz",
+        "target": "olmstead",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e3",
+        "source": "terry",
+        "target": "katz",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e4",
+        "source": "terry",
+        "target": "mapp",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e5",
+        "source": "smith",
+        "target": "katz",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e6",
+        "source": "kyllo",
+        "target": "katz",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e7",
+        "source": "kyllo",
+        "target": "olmstead",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e8",
+        "source": "kyllo",
+        "target": "mapp",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e9",
+        "source": "jones",
+        "target": "katz",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e10",
+        "source": "jones",
+        "target": "olmstead",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e11",
+        "source": "jones",
+        "target": "kyllo",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e12",
+        "source": "jones",
+        "target": "smith",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e13",
+        "source": "riley",
+        "target": "katz",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e14",
+        "source": "riley",
+        "target": "kyllo",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e15",
+        "source": "riley",
+        "target": "terry",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e16",
+        "source": "riley",
+        "target": "mapp",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e17",
+        "source": "riley",
+        "target": "jones",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e18",
+        "source": "carpenter",
+        "target": "jones",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e19",
+        "source": "carpenter",
+        "target": "katz",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e20",
+        "source": "carpenter",
+        "target": "riley",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e21",
+        "source": "carpenter",
+        "target": "kyllo",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e22",
+        "source": "carpenter",
+        "target": "smith",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e23",
+        "source": "carpenter",
+        "target": "terry",
+        "type": "cites",
+        "metadata": {}
+      },
+      {
+        "id": "e24",
+        "source": "18usc2511",
+        "target": "4th-amendment",
+        "type": "relatedTo",
+        "metadata": {
+          "note": "child-of"
+        }
+      },
+      {
+        "id": "e25",
+        "source": "50usc1801",
+        "target": "4th-amendment",
+        "type": "relatedTo",
+        "metadata": {
+          "note": "child-of"
+        }
+      },
+      {
+        "id": "e26",
+        "source": "18usc2702",
+        "target": "4th-amendment",
+        "type": "relatedTo",
+        "metadata": {
+          "note": "child-of"
+        }
+      },
+      {
+        "id": "e27",
+        "source": "18usc3121",
+        "target": "4th-amendment",
+        "type": "relatedTo",
+        "metadata": {
+          "note": "child-of"
+        }
+      },
+      {
+        "id": "e28",
+        "source": "katz",
+        "target": "4th-amendment",
+        "type": "interprets",
+        "metadata": {
+          "note": "Established reasonable expectation of privacy test"
+        }
+      },
+      {
+        "id": "e29",
+        "source": "mapp",
+        "target": "4th-amendment",
+        "type": "interprets",
+        "metadata": {
+          "note": "Applied exclusionary rule to states"
+        }
+      },
+      {
+        "id": "e30",
+        "source": "terry",
+        "target": "4th-amendment",
+        "type": "interprets",
+        "metadata": {
+          "note": "Stop-and-frisk under reasonable suspicion"
+        }
+      },
+      {
+        "id": "e31",
+        "source": "carpenter",
+        "target": "18usc3121",
+        "type": "interprets",
+        "metadata": {
+          "note": "CSLI obtained under Pen Register Act requires warrant"
+        }
+      },
+      {
+        "id": "e32",
+        "source": "carpenter",
+        "target": "50usc1801",
+        "type": "interprets",
+        "metadata": {
+          "note": "FISA framework applies to digital surveillance"
+        }
+      },
+      {
+        "id": "e33",
+        "source": "riley",
+        "target": "18usc2702",
+        "type": "interprets",
+        "metadata": {
+          "note": "Cell phone search incident to arrest requires warrant"
+        }
+      },
+      {
+        "id": "e34",
+        "source": "jones",
+        "target": "50usc1801",
+        "type": "interprets",
+        "metadata": {
+          "note": "GPS tracking implicates FISA warrant requirements"
+        }
+      },
+      {
+        "id": "e35",
+        "source": "katz",
+        "target": "olmstead",
+        "type": "overrules",
+        "metadata": {
+          "note": "Replaced trespass doctrine with privacy expectation test"
+        }
+      },
+      {
+        "id": "e36",
+        "source": "carpenter",
+        "target": "smith",
+        "type": "overrules",
+        "metadata": {
+          "note": "Limited Third-Party Doctrine for digital records"
+        }
+      },
+      {
+        "id": "e37",
+        "source": "katz",
+        "target": "rep",
+        "type": "interprets",
+        "metadata": {
+          "note": "Created the doctrine"
+        }
+      },
+      {
+        "id": "e38",
+        "source": "smith",
+        "target": "tpd",
+        "type": "interprets",
+        "metadata": {
+          "note": "Established the doctrine"
+        }
+      },
+      {
+        "id": "e39",
+        "source": "mapp",
+        "target": "excl",
+        "type": "interprets",
+        "metadata": {
+          "note": "Incorporated to states via 14th Amendment"
+        }
+      }
+    ],
+    "stats": {
+      "nodeCount": 19,
+      "edgeCount": 39
+    }
+  }
+}

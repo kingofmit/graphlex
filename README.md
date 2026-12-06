@@ -69,6 +69,24 @@ const path = shortestPath(graph, "monell", "usc-42-1983");
 pnpm demo
 ```
 
+Runs the full **Evolution of Digital Privacy** demo — 9 Supreme Court cases, 5 statutes, 2 regulations, 3 concepts — demonstrating all four packages with real U.S. legal data. Exports to JSON, GraphML, DOT, CSV, and Mermaid in `examples/`.
+
+## Examples
+
+| Example | Description |
+|---------|-------------|
+| [`examples/quickstart`](./examples/quickstart) | 30-line starter — build a graph, query it, export it |
+| [`examples/privacy-law`](./examples/privacy-law) | Full Fourth Amendment demo with 19 entities and 39 relationships |
+| [`examples/playground.html`](./examples/playground.html) | Interactive browser visualization with node explorer |
+
+### Interactive Playground
+
+Open `examples/playground.html` in a browser to explore the privacy law knowledge graph interactively. Click any node to see its relationships, citation chain, and authority ranking.
+
+```bash
+npx http-server examples -p 8787 -o /playground.html
+```
+
 ## Paper
 
 The research paper is in [`paper/paper.md`](./paper/paper.md) (JOSS format).

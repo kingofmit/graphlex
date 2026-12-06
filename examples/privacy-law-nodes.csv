@@ -1,0 +1,20 @@
+id,type,title,jurisdiction,date,citation
+olmstead,case,Olmstead v. United States,SCOTUS,1928-06-04,277 U.S. 438
+mapp,case,Mapp v. Ohio,SCOTUS,1961-06-19,367 U.S. 643
+katz,case,Katz v. United States,SCOTUS,1967-12-18,389 U.S. 347
+terry,case,Terry v. Ohio,SCOTUS,1968-06-10,392 U.S. 1
+smith,case,Smith v. Maryland,SCOTUS,1979-06-20,442 U.S. 735
+kyllo,case,Kyllo v. United States,SCOTUS,2001-06-11,533 U.S. 27
+jones,case,United States v. Jones,SCOTUS,2012-01-23,565 U.S. 400
+riley,case,Riley v. California,SCOTUS,2014-06-25,573 U.S. 373
+carpenter,case,Carpenter v. United States,SCOTUS,2018-06-22,585 U.S. 296
+4th-amendment,statute,"U.S. Constitution, Amendment IV",US,1791-12-15,
+18usc2511,statute,18 U.S.C. § 2511 — Wiretap Act,US,1968-06-19,
+50usc1801,statute,50 U.S.C. § 1801 — FISA,US,1978-10-25,
+18usc2702,statute,18 U.S.C. § 2702 — Stored Communications Act,US,1986-10-21,
+18usc3121,statute,18 U.S.C. § 3121 — Pen Register Act,US,1986-10-21,
+28cfr23,regulation,28 CFR Part 23 — Criminal Intelligence Systems,US,1993-01-01,
+47cfr1,regulation,47 CFR § 1.4000 — Telecommunications Privacy,US,1996-02-08,
+rep,concept,Reasonable Expectation of Privacy,,,
+tpd,concept,Third-Party Doctrine,,,
+excl,concept,Exclusionary Rule,,,

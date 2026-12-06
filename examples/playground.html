@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GraphLex Playground</title>
+<style>
+:root {
+  --bg: #080c12;
+  --surface: #0d1219;
+  --surface2: #111820;
+  --border: #1a2332;
+  --border-glow: #0e3d3a;
+  --cyan: #00e5cc;
+  --cyan-dim: #00b8a3;
+  --cyan-glow: rgba(0,229,204,0.15);
+  --cyan-glow2: rgba(0,229,204,0.06);
+  --text: #d0e0e8;
+  --text-dim: #6b8a99;
+  --text-muted: #3d5566;
+  --case: #00e5cc;
+  --statute: #3ba4f5;
+  --regulation: #34d399;
+  --concept: #a78bfa;
+  --overrule: #f87171;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,229,204,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,204,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(0,229,204,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top bar */
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border-glow);
+  flex-shrink: 0;
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.logo span { color: var(--cyan); }
+.topbar-tag {
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--surface2);
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+}
+.topbar-links { display: flex; gap: 6px; }
+.topbar-links a {
+  font-size: 12px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.topbar-links a:hover { color: var(--cyan); border-color: var(--border); background: var(--cyan-glow2); }
+
+/* Layout */
+.layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 320px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sidebar-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-header h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.stat .num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  font-family: var(--mono);
+}
+.stat .lbl {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Node list */
+.node-list-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+.node-list-wrap::-webkit-scrollbar { width: 4px; }
+.node-list-wrap::-webkit-scrollbar-track { background: transparent; }
+.node-list-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.type-group { margin-bottom: 12px; }
+.type-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+.node-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.node-item:hover { background: var(--cyan-glow2); border-color: var(--border); }
+.node-item.active { background: var(--cyan-glow); border-color: var(--border-glow); }
+.node-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+.node-dot.case { color: var(--case); background: var(--case); }
+.node-dot.statute { color: var(--statute); background: var(--statute); }
+.node-dot.regulation { color: var(--regulation); background: var(--regulation); }
+.node-dot.concept { color: var(--concept); background: var(--concept); }
+.node-name {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.3;
+  flex: 1;
+}
+.node-year {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+/* Main area */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Graph */
+.graph-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.graph-wrap .mermaid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+.graph-wrap .mermaid svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Detail panel */
+.detail-panel {
+  height: 240px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.detail-left {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+.detail-left::-webkit-scrollbar { width: 4px; }
+.detail-left::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.detail-right {
+  width: 360px;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+.detail-right::-webkit-scrollbar { width: 4px; }
+.detail-right::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.detail-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.detail-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  font-family: var(--mono);
+}
+.detail-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 6px;
+}
+.detail-badge.case { background: rgba(0,229,204,0.15); color: var(--case); border: 1px solid rgba(0,229,204,0.3); }
+.detail-badge.statute { background: rgba(59,164,245,0.15); color: var(--statute); border: 1px solid rgba(59,164,245,0.3); }
+.detail-badge.regulation { background: rgba(52,211,153,0.15); color: var(--regulation); border: 1px solid rgba(52,211,153,0.3); }
+.detail-badge.concept { background: rgba(167,139,250,0.15); color: var(--concept); border: 1px solid rgba(167,139,250,0.3); }
+
+.edge-list { margin-top: 8px; }
+.edge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12px;
+  color: var(--text);
+}
+.edge-type {
+  font-size: 10px;
+  font-family: var(--mono);
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--cyan-dim);
+  flex-shrink: 0;
+}
+.edge-type.overrules { color: var(--overrule); border-color: rgba(248,113,113,0.3); }
+.edge-arrow { color: var(--text-muted); flex-shrink: 0; }
+
+.ranking-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+.rank-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  width: 18px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.rank-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.rank-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--cyan-dim));
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(0,229,204,0.4);
+}
+.rank-name { flex: 2; color: var(--text); font-size: 11px; }
+.rank-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+/* Legend bar */
+.legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 4px currentColor;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+  flex-direction: column;
+  gap: 6px;
+}
+.empty-state .hint { font-size: 11px; color: var(--text-muted); opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">Graph<span>Lex</span></div>
+    <span class="topbar-tag">v0.1.0</span>
+    <span class="topbar-tag">playground</span>
+  </div>
+  <div class="topbar-links">
+    <a href="https://github.com/kingofmit/graphlex" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.npmjs.com/org/graphlex" target="_blank" rel="noopener">npm</a>
+    <a href="https://doi.org/10.5281/zenodo.24886535" target="_blank" rel="noopener">DOI</a>
+    <a href="https://naturalisticjurisprudence.com/projects/graphlex" target="_blank" rel="noopener">Docs</a>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Knowledge Graph</h2>
+      <div class="stats-row">
+        <div class="stat"><div class="num" id="stat-nodes">19</div><div class="lbl">Nodes</div></div>
+        <div class="stat"><div class="num" id="stat-edges">39</div><div class="lbl">Edges</div></div>
+        <div class="stat"><div class="num" id="stat-paths">26</div><div class="lbl">Paths</div></div>
+        <div class="stat"><div class="num" id="stat-cases">9</div><div class="lbl">Cases</div></div>
+      </div>
+    </div>
+    <div class="node-list-wrap" id="node-list"></div>
+  </div>
+
+  <div class="main-area">
+    <div class="legend-bar">
+      <span>Legend:</span>
+      <span class="legend-item"><span class="legend-dot" style="color:var(--case);background:var(--case)"></span> Case</span>
+      <span class="legend-item"><span class="legend-dot" style="color:var(--statute);background:var(--statute)"></span> Statute</span>
+      <span class="legend-item"><span class="legend-dot" style="color:var(--regulation);background:var(--regulation)"></span> Regulation</span>
+      <span class="legend-item"><span class="legend-dot" style="color:var(--concept);background:var(--concept)"></span> Concept</span>
+      <span style="color:var(--border)">|</span>
+      <span>solid = cites / interprets / implements</span>
+      <span>dashed = overrules</span>
+    </div>
+
+    <div class="graph-wrap">
+      <pre class="mermaid">
+graph LR
+  classDef caseN fill:#0a2e2b,stroke:#00e5cc,color:#00e5cc,font-weight:bold,stroke-width:2px
+  classDef statN fill:#0d1f3a,stroke:#3ba4f5,color:#3ba4f5,font-weight:bold,stroke-width:2px
+  classDef regN fill:#0d2618,stroke:#34d399,color:#34d399,font-weight:bold,stroke-width:2px
+  classDef conN fill:#1a1130,stroke:#a78bfa,color:#a78bfa,font-weight:bold,stroke-width:2px
+
+  olmstead["Olmstead v. US<br/><small>277 U.S. 438 (1928)</small>"]:::caseN
+  mapp["Mapp v. Ohio<br/><small>367 U.S. 643 (1961)</small>"]:::caseN
+  katz["Katz v. US<br/><small>389 U.S. 347 (1967)</small>"]:::caseN
+  terry["Terry v. Ohio<br/><small>392 U.S. 1 (1968)</small>"]:::caseN
+  smith["Smith v. Maryland<br/><small>442 U.S. 735 (1979)</small>"]:::caseN
+  kyllo["Kyllo v. US<br/><small>533 U.S. 27 (2001)</small>"]:::caseN
+  jones["US v. Jones<br/><small>565 U.S. 400 (2012)</small>"]:::caseN
+  riley["Riley v. California<br/><small>573 U.S. 373 (2014)</small>"]:::caseN
+  carpenter["Carpenter v. US<br/><small>585 U.S. 296 (2018)</small>"]:::caseN
+
+  amendment["Fourth Amendment<br/><small>U.S. Constitution</small>"]:::statN
+  wiretap["Wiretap Act<br/><small>18 U.S.C. § 2511</small>"]:::statN
+  fisa["FISA<br/><small>50 U.S.C. § 1801</small>"]:::statN
+  sca["Stored Comms Act<br/><small>18 U.S.C. § 2702</small>"]:::statN
+  pen["Pen Register Act<br/><small>18 U.S.C. § 3121</small>"]:::statN
+
+  reg1["28 CFR Part 23"]:::regN
+  reg2["47 CFR § 1.4000"]:::regN
+
+  rep["Reasonable Expectation<br/>of Privacy"]:::conN
+  tpd["Third-Party<br/>Doctrine"]:::conN
+  excl["Exclusionary<br/>Rule"]:::conN
+
+  mapp -->|cites| olmstead
+  katz -->|cites| olmstead
+  terry -->|cites| katz
+  terry -->|cites| mapp
+  smith -->|cites| katz
+  kyllo -->|cites| katz
+  kyllo -->|cites| olmstead
+  kyllo -->|cites| mapp
+  jones -->|cites| katz
+  jones -->|cites| olmstead
+  jones -->|cites| kyllo
+  jones -->|cites| smith
+  riley -->|cites| katz
+  riley -->|cites| kyllo
+  riley -->|cites| terry
+  riley -->|cites| mapp
+  riley -->|cites| jones
+  carpenter -->|cites| jones
+  carpenter -->|cites| katz
+  carpenter -->|cites| riley
+  carpenter -->|cites| kyllo
+  carpenter -->|cites| smith
+  carpenter -->|cites| terry
+
+  wiretap -->|implements| amendment
+  fisa -->|implements| amendment
+  sca -->|implements| amendment
+  pen -->|implements| amendment
+
+  katz -->|interprets| amendment
+  mapp -->|interprets| amendment
+  terry -->|interprets| amendment
+  carpenter -->|interprets| pen
+  carpenter -->|interprets| fisa
+  riley -->|interprets| sca
+  jones -->|interprets| fisa
+
+  katz -.->|overrules| olmstead
+  carpenter -.->|overrules| smith
+
+  katz -->|establishes| rep
+  smith -->|establishes| tpd
+  mapp -->|establishes| excl
+
+  linkStyle 33 stroke:#f87171,stroke-width:2px
+  linkStyle 34 stroke:#f87171,stroke-width:2px
+      </pre>
+    </div>
+
+    <div class="detail-panel">
+      <div class="detail-left" id="detail-left">
+        <div class="empty-state">
+          <span>Select a node from the sidebar</span>
+          <span class="hint">Click any legal entity to explore its relationships</span>
+        </div>
+      </div>
+      <div class="detail-right" id="detail-right">
+        <div class="ranking-title">Authority Rankings</div>
+        <div id="rankings"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'dark',
+  themeVariables: {
+    primaryColor: '#0a2e2b',
+    primaryTextColor: '#00e5cc',
+    primaryBorderColor: '#00e5cc',
+    lineColor: '#1a4040',
+    secondaryColor: '#0d1f3a',
+    tertiaryColor: '#111820',
+    background: '#080c12',
+    mainBkg: '#0a2e2b',
+    nodeBorder: '#00e5cc',
+    clusterBkg: '#111820',
+    titleColor: '#d0e0e8',
+    edgeLabelBackground: '#0d1219',
+    textColor: '#6b8a99',
+  },
+  flowchart: { curve: 'basis', padding: 12, nodeSpacing: 30, rankSpacing: 60 }
+});
+
+// Graph data
+const nodes = [
+  { id: 'carpenter', title: 'Carpenter v. United States', type: 'case', citation: '585 U.S. 296', year: '2018', doctrine: 'CSLI requires warrant; limits Third-Party Doctrine for digital records' },
+  { id: 'riley', title: 'Riley v. California', type: 'case', citation: '573 U.S. 373', year: '2014', doctrine: 'Cell phone search incident to arrest requires warrant' },
+  { id: 'jones', title: 'United States v. Jones', type: 'case', citation: '565 U.S. 400', year: '2012', doctrine: 'GPS tracking on vehicle constitutes a search' },
+  { id: 'kyllo', title: 'Kyllo v. United States', type: 'case', citation: '533 U.S. 27', year: '2001', doctrine: 'Thermal imaging of home is a Fourth Amendment search' },
+  { id: 'smith', title: 'Smith v. Maryland', type: 'case', citation: '442 U.S. 735', year: '1979', doctrine: 'Pen register data has no reasonable expectation of privacy' },
+  { id: 'terry', title: 'Terry v. Ohio', type: 'case', citation: '392 U.S. 1', year: '1968', doctrine: 'Stop-and-frisk under reasonable suspicion standard' },
+  { id: 'katz', title: 'Katz v. United States', type: 'case', citation: '389 U.S. 347', year: '1967', doctrine: 'Established "reasonable expectation of privacy" test' },
+  { id: 'mapp', title: 'Mapp v. Ohio', type: 'case', citation: '367 U.S. 643', year: '1961', doctrine: 'Exclusionary rule applies to states via 14th Amendment' },
+  { id: 'olmstead', title: 'Olmstead v. United States', type: 'case', citation: '277 U.S. 438', year: '1928', doctrine: 'Wiretapping not a search (trespass doctrine) — later overruled' },
+  { id: 'amendment', title: 'U.S. Constitution, Amendment IV', type: 'statute', citation: 'Fourth Amendment', year: '1791' },
+  { id: 'wiretap', title: '18 U.S.C. § 2511 — Wiretap Act', type: 'statute', year: '1968' },
+  { id: 'fisa', title: '50 U.S.C. § 1801 — FISA', type: 'statute', year: '1978' },
+  { id: 'sca', title: '18 U.S.C. § 2702 — Stored Communications Act', type: 'statute', year: '1986' },
+  { id: 'pen', title: '18 U.S.C. § 3121 — Pen Register Act', type: 'statute', year: '1986' },
+  { id: 'reg1', title: '28 CFR Part 23 — Criminal Intelligence Systems', type: 'regulation', year: '1993' },
+  { id: 'reg2', title: '47 CFR § 1.4000 — Telecommunications Privacy', type: 'regulation', year: '1996' },
+  { id: 'rep', title: 'Reasonable Expectation of Privacy', type: 'concept', doctrine: 'Established by Katz v. United States (1967)' },
+  { id: 'tpd', title: 'Third-Party Doctrine', type: 'concept', doctrine: 'Established by Smith v. Maryland (1979), limited by Carpenter (2018)' },
+  { id: 'excl', title: 'Exclusionary Rule', type: 'concept', doctrine: 'Incorporated to states by Mapp v. Ohio (1961)' },
+];
+
+const edges = [
+  { from: 'mapp', to: 'olmstead', type: 'cites' },
+  { from: 'katz', to: 'olmstead', type: 'cites' },
+  { from: 'terry', to: 'katz', type: 'cites' },
+  { from: 'terry', to: 'mapp', type: 'cites' },
+  { from: 'smith', to: 'katz', type: 'cites' },
+  { from: 'kyllo', to: 'katz', type: 'cites' },
+  { from: 'kyllo', to: 'olmstead', type: 'cites' },
+  { from: 'kyllo', to: 'mapp', type: 'cites' },
+  { from: 'jones', to: 'katz', type: 'cites' },
+  { from: 'jones', to: 'olmstead', type: 'cites' },
+  { from: 'jones', to: 'kyllo', type: 'cites' },
+  { from: 'jones', to: 'smith', type: 'cites' },
+  { from: 'riley', to: 'katz', type: 'cites' },
+  { from: 'riley', to: 'kyllo', type: 'cites' },
+  { from: 'riley', to: 'terry', type: 'cites' },
+  { from: 'riley', to: 'mapp', type: 'cites' },
+  { from: 'riley', to: 'jones', type: 'cites' },
+  { from: 'carpenter', to: 'jones', type: 'cites' },
+  { from: 'carpenter', to: 'katz', type: 'cites' },
+  { from: 'carpenter', to: 'riley', type: 'cites' },
+  { from: 'carpenter', to: 'kyllo', type: 'cites' },
+  { from: 'carpenter', to: 'smith', type: 'cites' },
+  { from: 'carpenter', to: 'terry', type: 'cites' },
+  { from: 'wiretap', to: 'amendment', type: 'implements' },
+  { from: 'fisa', to: 'amendment', type: 'implements' },
+  { from: 'sca', to: 'amendment', type: 'implements' },
+  { from: 'pen', to: 'amendment', type: 'implements' },
+  { from: 'katz', to: 'amendment', type: 'interprets' },
+  { from: 'mapp', to: 'amendment', type: 'interprets' },
+  { from: 'terry', to: 'amendment', type: 'interprets' },
+  { from: 'carpenter', to: 'pen', type: 'interprets' },
+  { from: 'carpenter', to: 'fisa', type: 'interprets' },
+  { from: 'riley', to: 'sca', type: 'interprets' },
+  { from: 'jones', to: 'fisa', type: 'interprets' },
+  { from: 'katz', to: 'olmstead', type: 'overrules' },
+  { from: 'carpenter', to: 'smith', type: 'overrules' },
+  { from: 'katz', to: 'rep', type: 'establishes' },
+  { from: 'smith', to: 'tpd', type: 'establishes' },
+  { from: 'mapp', to: 'excl', type: 'establishes' },
+];
+
+// Authority rankings
+const citedBy = {};
+nodes.forEach(n => { citedBy[n.id] = 0; });
+edges.filter(e => e.type === 'cites').forEach(e => { citedBy[e.to] = (citedBy[e.to] || 0) + 1; });
+const rankings = nodes
+  .map(n => ({ ...n, cited: citedBy[n.id] || 0 }))
+  .filter(n => n.cited > 0)
+  .sort((a, b) => b.cited - a.cited)
+  .slice(0, 7);
+
+const maxCited = rankings[0]?.cited || 1;
+
+// Render rankings
+const rankEl = document.getElementById('rankings');
+rankings.forEach((r, i) => {
+  const short = r.title.split(' v.')[0] + (r.title.includes(' v.') ? ' v.' + r.title.split(' v.')[1].split('(')[0] : '');
+  rankEl.innerHTML += `
+    <div class="rank-item">
+      <span class="rank-num">${i + 1}.</span>
+      <span class="rank-name">${short.length > 24 ? short.slice(0, 22) + '...' : short}</span>
+      <span class="rank-bar-wrap"><span class="rank-bar" style="width:${(r.cited / maxCited) * 100}%"></span></span>
+      <span class="rank-count">${r.cited}x</span>
+    </div>`;
+});
+
+// Render node list
+const nodeList = document.getElementById('node-list');
+const groups = { case: [], statute: [], regulation: [], concept: [] };
+nodes.forEach(n => groups[n.type]?.push(n));
+
+Object.entries(groups).forEach(([type, items]) => {
+  if (!items.length) return;
+  let html = `<div class="type-group"><div class="type-label">${type}s (${items.length})</div>`;
+  items.forEach(n => {
+    const short = n.title.split(' — ')[0].split(',')[0];
+    html += `<div class="node-item" data-id="${n.id}">
+      <span class="node-dot ${n.type}"></span>
+      <span class="node-name">${short}</span>
+      ${n.year ? `<span class="node-year">${n.year}</span>` : ''}
+    </div>`;
+  });
+  html += '</div>';
+  nodeList.innerHTML += html;
+});
+
+// Click handlers
+document.querySelectorAll('.node-item').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.node-item').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
+    showDetail(el.dataset.id);
+  });
+});
+
+function showDetail(id) {
+  const node = nodes.find(n => n.id === id);
+  if (!node) return;
+
+  const outEdges = edges.filter(e => e.from === id);
+  const inEdges = edges.filter(e => e.to === id);
+
+  let html = `
+    <span class="detail-badge ${node.type}">${node.type}</span>
+    <div class="detail-title">${node.title}</div>
+    <div class="detail-meta">${node.citation || ''} ${node.year ? '(' + node.year + ')' : ''}</div>
+    ${node.doctrine ? `<div style="font-size:12px;color:var(--text-dim);margin-bottom:12px;line-height:1.5">${node.doctrine}</div>` : ''}
+  `;
+
+  if (outEdges.length) {
+    html += '<div class="edge-list">';
+    html += '<div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Outgoing</div>';
+    outEdges.forEach(e => {
+      const target = nodes.find(n => n.id === e.to);
+      html += `<div class="edge-item">
+        <span class="edge-type ${e.type === 'overrules' ? 'overrules' : ''}">${e.type}</span>
+        <span class="edge-arrow">&rarr;</span>
+        <span>${target?.title.split(' — ')[0].split(',')[0] || e.to}</span>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  if (inEdges.length) {
+    html += '<div class="edge-list" style="margin-top:12px">';
+    html += '<div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Incoming</div>';
+    inEdges.forEach(e => {
+      const source = nodes.find(n => n.id === e.from);
+      html += `<div class="edge-item">
+        <span>${source?.title.split(' — ')[0].split(',')[0] || e.from}</span>
+        <span class="edge-arrow">&rarr;</span>
+        <span class="edge-type ${e.type === 'overrules' ? 'overrules' : ''}">${e.type}</span>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  document.getElementById('detail-left').innerHTML = html;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GraphLex — Evolution of Digital Privacy</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #0d1117; color: #c9d1d9; }
+  header { padding: 32px 40px 24px; border-bottom: 1px solid #21262d; }
+  header h1 { font-size: 28px; color: #f0f6fc; margin-bottom: 8px; }
+  header p { color: #8b949e; font-size: 15px; line-height: 1.5; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+  .badge-case { background: #E67E22; color: #fff; }
+  .badge-statute { background: #4A90D9; color: #fff; }
+  .badge-regulation { background: #27AE60; color: #fff; }
+  .badge-concept { background: #9B59B6; color: #fff; }
+  .legend { padding: 16px 40px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .legend span { font-size: 13px; color: #8b949e; }
+  .graph-container { padding: 24px 40px; overflow-x: auto; }
+  .graph-container .mermaid { background: #161b22; border-radius: 8px; padding: 32px; border: 1px solid #21262d; }
+  .stats { padding: 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .stat-card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 20px; }
+  .stat-card .number { font-size: 32px; font-weight: 700; color: #58a6ff; }
+  .stat-card .label { font-size: 13px; color: #8b949e; margin-top: 4px; }
+  .section { padding: 24px 40px; }
+  .section h2 { font-size: 20px; color: #f0f6fc; margin-bottom: 16px; border-bottom: 1px solid #21262d; padding-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 8px; overflow: hidden; }
+  th { text-align: left; padding: 10px 16px; background: #21262d; color: #8b949e; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 10px 16px; border-top: 1px solid #21262d; font-size: 14px; }
+  .edge-solid { color: #58a6ff; }
+  .edge-dashed { color: #f85149; }
+  footer { padding: 32px 40px; border-top: 1px solid #21262d; text-align: center; color: #484f58; font-size: 13px; }
+  footer a { color: #58a6ff; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GraphLex — The Evolution of Digital Privacy</h1>
+  <p>From Olmstead's Wiretap (1928) to Carpenter's Cell Phone (2018). A legal knowledge graph tracing how Fourth Amendment protection expanded from physical property to digital records across 90 years of Supreme Court jurisprudence.</p>
+</header>
+
+<div class="legend">
+  <span>Legend:</span>
+  <span class="badge badge-case">Case</span>
+  <span class="badge badge-statute">Statute</span>
+  <span class="badge badge-regulation">Regulation</span>
+  <span class="badge badge-concept">Concept</span>
+  <span style="margin-left: 16px; color: #484f58;">|</span>
+  <span style="font-size: 13px; color: #8b949e;">Solid = cites/interprets/implements &nbsp; Dashed = overrules</span>
+</div>
+
+<div class="stats">
+  <div class="stat-card"><div class="number">19</div><div class="label">Legal entities</div></div>
+  <div class="stat-card"><div class="number">39</div><div class="label">Relationships</div></div>
+  <div class="stat-card"><div class="number">26</div><div class="label">Citation paths (Carpenter → Olmstead)</div></div>
+  <div class="stat-card"><div class="number">9</div><div class="label">Supreme Court cases</div></div>
+</div>
+
+<div class="graph-container">
+<pre class="mermaid">
+graph LR
+  classDef caseNode fill:#E67E22,stroke:#c0651b,color:#fff,font-weight:bold
+  classDef statuteNode fill:#4A90D9,stroke:#3a73ae,color:#fff,font-weight:bold
+  classDef regNode fill:#27AE60,stroke:#1e8449,color:#fff,font-weight:bold
+  classDef conceptNode fill:#9B59B6,stroke:#7d3c98,color:#fff,font-weight:bold
+
+  olmstead["Olmstead v. US (1928)"]:::caseNode
+  mapp["Mapp v. Ohio (1961)"]:::caseNode
+  katz["Katz v. US (1967)"]:::caseNode
+  terry["Terry v. Ohio (1968)"]:::caseNode
+  smith["Smith v. Maryland (1979)"]:::caseNode
+  kyllo["Kyllo v. US (2001)"]:::caseNode
+  jones["US v. Jones (2012)"]:::caseNode
+  riley["Riley v. California (2014)"]:::caseNode
+  carpenter["Carpenter v. US (2018)"]:::caseNode
+
+  amendment["Fourth Amendment"]:::statuteNode
+  wiretap["Wiretap Act"]:::statuteNode
+  fisa["FISA"]:::statuteNode
+  sca["Stored Comms Act"]:::statuteNode
+  pen["Pen Register Act"]:::statuteNode
+
+  reg1["28 CFR Part 23"]:::regNode
+  reg2["47 CFR 1.4000"]:::regNode
+
+  rep["Reasonable Expectation of Privacy"]:::conceptNode
+  tpd["Third-Party Doctrine"]:::conceptNode
+  excl["Exclusionary Rule"]:::conceptNode
+
+  mapp -->|cites| olmstead
+  katz -->|cites| olmstead
+  terry -->|cites| katz
+  terry -->|cites| mapp
+  smith -->|cites| katz
+  kyllo -->|cites| katz
+  kyllo -->|cites| olmstead
+  kyllo -->|cites| mapp
+  jones -->|cites| katz
+  jones -->|cites| olmstead
+  jones -->|cites| kyllo
+  jones -->|cites| smith
+  riley -->|cites| katz
+  riley -->|cites| kyllo
+  riley -->|cites| terry
+  riley -->|cites| mapp
+  riley -->|cites| jones
+  carpenter -->|cites| jones
+  carpenter -->|cites| katz
+  carpenter -->|cites| riley
+  carpenter -->|cites| kyllo
+  carpenter -->|cites| smith
+  carpenter -->|cites| terry
+
+  wiretap -->|implements| amendment
+  fisa -->|implements| amendment
+  sca -->|implements| amendment
+  pen -->|implements| amendment
+
+  katz -->|interprets| amendment
+  mapp -->|interprets| amendment
+  terry -->|interprets| amendment
+  carpenter -->|interprets| pen
+  carpenter -->|interprets| fisa
+  riley -->|interprets| sca
+  jones -->|interprets| fisa
+
+  katz -.->|overrules| olmstead
+  carpenter -.->|overrules| smith
+
+  katz -->|establishes| rep
+  smith -->|establishes| tpd
+  mapp -->|establishes| excl
+</pre>
+</div>
+
+<div class="section">
+  <h2>Authority Rankings (Most Cited)</h2>
+  <table>
+    <thead><tr><th>Case</th><th>Citation</th><th>Year</th><th>Cited By</th><th>Key Doctrine</th></tr></thead>
+    <tbody>
+      <tr><td>Katz v. United States</td><td>389 U.S. 347</td><td>1967</td><td>6 cases</td><td>Reasonable expectation of privacy test</td></tr>
+      <tr><td>Olmstead v. United States</td><td>277 U.S. 438</td><td>1928</td><td>4 cases</td><td>Trespass doctrine (later overruled)</td></tr>
+      <tr><td>Mapp v. Ohio</td><td>367 U.S. 643</td><td>1961</td><td>3 cases</td><td>Exclusionary rule applies to states</td></tr>
+      <tr><td>Kyllo v. United States</td><td>533 U.S. 27</td><td>2001</td><td>3 cases</td><td>Thermal imaging is a search</td></tr>
+      <tr><td>Smith v. Maryland</td><td>442 U.S. 735</td><td>1979</td><td>2 cases</td><td>Third-party doctrine (later limited)</td></tr>
+      <tr><td>Terry v. Ohio</td><td>392 U.S. 1</td><td>1968</td><td>2 cases</td><td>Stop-and-frisk / reasonable suspicion</td></tr>
+      <tr><td>United States v. Jones</td><td>565 U.S. 400</td><td>2012</td><td>2 cases</td><td>GPS tracking requires warrant</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Citation Chain: Carpenter → Olmstead (Shortest)</h2>
+  <p style="font-size: 15px; line-height: 2; padding: 16px 0;">
+    <span class="badge badge-case">Carpenter v. US (2018)</span> →
+    <span style="color: #58a6ff;">cites</span> →
+    <span class="badge badge-case">Katz v. US (1967)</span> →
+    <span style="color: #58a6ff;">cites</span> →
+    <span class="badge badge-case">Olmstead v. US (1928)</span>
+  </p>
+  <p style="color: #8b949e; font-size: 13px;">26 total citation paths exist between these two cases. The shortest passes through Katz, which overruled Olmstead's trespass doctrine with the "reasonable expectation of privacy" test.</p>
+</div>
+
+<div class="section">
+  <h2>Shortest Path: Carpenter → Fourth Amendment</h2>
+  <p style="font-size: 15px; line-height: 2; padding: 16px 0;">
+    <span class="badge badge-case">Carpenter v. US</span> →
+    <span style="color: #58a6ff;">interprets</span> →
+    <span class="badge badge-statute">FISA</span> →
+    <span style="color: #58a6ff;">implements</span> →
+    <span class="badge badge-statute">Fourth Amendment</span>
+  </p>
+</div>
+
+<footer>
+  <p>Generated by <a href="https://github.com/kingofmit/graphlex" rel="noopener">GraphLex</a> v0.1.0 — Legal knowledge graph engine for connected law.<br>
+  Part of <a href="https://naturalisticjurisprudence.com" rel="noopener">A Naturalistic Jurisprudence</a> by Ahmed Allem. DOI: <a href="https://doi.org/10.5281/zenodo.24886535" rel="noopener">10.5281/zenodo.24886535</a></p>
+</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      primaryColor: '#21262d',
+      lineColor: '#58a6ff',
+      textColor: '#c9d1d9',
+    },
+    flowchart: { curve: 'basis', padding: 16 }
+  });
+</script>
+
+</body>
+</html>
