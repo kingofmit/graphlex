@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+.env*
+.claude/
+.playwright-mcp/
+CLAUDE.md
+CODEX_PROMPTS.md
+*.zip

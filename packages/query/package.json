@@ -1,0 +1,27 @@
+{
+  "name": "@graphlex/query",
+  "version": "0.1.0",
+  "description": "Graph traversal and query language for legal knowledge graphs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
+  },
+  "license": "MIT",
+  "author": "Ahmed Allem <allem.ahmed@gmail.com>",
+  "keywords": ["legal", "graph-traversal", "query", "citation-chain", "shortest-path", "legal-technology", "typescript"],
+  "homepage": "https://github.com/kingofmit/graphlex/tree/main/packages/query#readme",
+  "bugs": {
+    "url": "https://github.com/kingofmit/graphlex/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingofmit/graphlex.git",
+    "directory": "packages/query"
+  },
+  "dependencies": {
+    "@graphlex/core": "workspace:*"
+  }
+}

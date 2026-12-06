@@ -1,0 +1,24 @@
+{
+  "name": "@graphlex/core",
+  "version": "0.1.0",
+  "description": "Legal knowledge graph with statute-case-regulation relationships",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
+  },
+  "license": "MIT",
+  "author": "Ahmed Allem <allem.ahmed@gmail.com>",
+  "keywords": ["legal", "knowledge-graph", "graph", "statute", "case-law", "regulation", "legal-technology", "typescript"],
+  "homepage": "https://github.com/kingofmit/graphlex/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/kingofmit/graphlex/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingofmit/graphlex.git",
+    "directory": "packages/core"
+  }
+}

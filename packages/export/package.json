@@ -1,0 +1,27 @@
+{
+  "name": "@graphlex/export",
+  "version": "0.1.0",
+  "description": "Export legal knowledge subgraphs to JSON, GraphML, and visualization formats",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
+  },
+  "license": "MIT",
+  "author": "Ahmed Allem <allem.ahmed@gmail.com>",
+  "keywords": ["legal", "export", "GraphML", "DOT", "graphviz", "CSV", "mermaid", "legal-technology", "typescript"],
+  "homepage": "https://github.com/kingofmit/graphlex/tree/main/packages/export#readme",
+  "bugs": {
+    "url": "https://github.com/kingofmit/graphlex/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingofmit/graphlex.git",
+    "directory": "packages/export"
+  },
+  "dependencies": {
+    "@graphlex/core": "workspace:*"
+  }
+}

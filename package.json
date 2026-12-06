@@ -1,0 +1,29 @@
+{
+  "name": "graphlex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Legal knowledge graph engine for connected law",
+  "author": "Ahmed Allem <allem.ahmed@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingofmit/graphlex.git"
+  },
+  "homepage": "https://naturalisticjurisprudence.com/projects/graphlex",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "demo": "tsx demo.ts"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "turbo": "^2",
+    "typescript": "^5",
+    "vitest": "^3",
+    "tsup": "^8",
+    "tsx": "^4"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

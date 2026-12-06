@@ -1,0 +1,27 @@
+{
+  "name": "@graphlex/ingest",
+  "version": "0.1.0",
+  "description": "Importers for common legal data formats (USLM XML, CourtListener, Corpus Legis)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch"
+  },
+  "license": "MIT",
+  "author": "Ahmed Allem <allem.ahmed@gmail.com>",
+  "keywords": ["legal", "ingest", "USLM", "CourtListener", "corpus-legis", "legal-data", "legal-technology", "typescript"],
+  "homepage": "https://github.com/kingofmit/graphlex/tree/main/packages/ingest#readme",
+  "bugs": {
+    "url": "https://github.com/kingofmit/graphlex/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingofmit/graphlex.git",
+    "directory": "packages/ingest"
+  },
+  "dependencies": {
+    "@graphlex/core": "workspace:*"
+  }
+}
